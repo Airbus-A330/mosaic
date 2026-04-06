@@ -1,0 +1,6 @@
+data
+output
+node_modules
+*.env
+.cache/
+data/vision-cache.json
