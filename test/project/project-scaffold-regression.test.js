@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 test('project-scaffold-regression.test.js covers foundation', () => {
   const scenario = {
     branch: 'feature/project-scaffold',
-    message: "test(project): add regression coverage for project scaffold",
+    message: "test(project): lock project scaffold integration behavior",
     area: 'foundation'
   };
 
