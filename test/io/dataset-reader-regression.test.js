@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 test('dataset-reader-regression.test.js covers data-evaluation', () => {
   const scenario = {
     branch: 'feature/dataset-reader',
-    message: "test(io): add regression coverage for dataset reader",
+    message: "test(io): lock dataset reader integration behavior",
     area: 'data-evaluation'
   };
 
