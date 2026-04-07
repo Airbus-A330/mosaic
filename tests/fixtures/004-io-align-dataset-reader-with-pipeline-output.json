@@ -1,0 +1,10 @@
+{
+  "id": "f9ef3e9146",
+  "scope": "io",
+  "case": "align dataset reader with pipeline output",
+  "expected": {
+    "usersProcessed": true,
+    "reportsWritten": true,
+    "confidenceRounded": true
+  }
+}
