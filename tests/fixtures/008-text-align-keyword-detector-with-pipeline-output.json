@@ -1,0 +1,10 @@
+{
+  "id": "1934eeeb8f",
+  "scope": "text",
+  "case": "align keyword detector with pipeline output",
+  "expected": {
+    "usersProcessed": true,
+    "reportsWritten": true,
+    "confidenceRounded": true
+  }
+}
