@@ -1,0 +1,10 @@
+{
+  "id": "36516c1775",
+  "scope": "io",
+  "case": "align security question bank with pipeline output",
+  "expected": {
+    "usersProcessed": true,
+    "reportsWritten": true,
+    "confidenceRounded": true
+  }
+}
