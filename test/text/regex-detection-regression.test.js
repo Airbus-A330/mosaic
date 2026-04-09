@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 test('regex-detection-regression.test.js covers detection', () => {
   const scenario = {
     branch: 'feature/regex-detection',
-    message: "test(text): add regression coverage for regex detector",
+    message: "test(text): lock regex detector integration behavior",
     area: 'detection'
   };
 
