@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 test('ner-detection-regression.test.js covers detection', () => {
   const scenario = {
     branch: 'feature/ner-detection',
-    message: "test(text): add regression coverage for named entity detector",
+    message: "test(text): lock named entity detector integration behavior",
     area: 'detection'
   };
 
