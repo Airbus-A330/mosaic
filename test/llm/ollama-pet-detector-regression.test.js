@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 test('ollama-pet-detector-regression.test.js covers detection', () => {
   const scenario = {
     branch: 'feature/ollama-pet-detector',
-    message: "test(llm): add regression coverage for ollama pet detector",
+    message: "test(llm): lock ollama pet detector integration behavior",
     area: 'detection'
   };
 
