@@ -1,0 +1,10 @@
+{
+  "id": "4741799c03",
+  "scope": "llm",
+  "case": "align ollama pet detector with pipeline output",
+  "expected": {
+    "usersProcessed": true,
+    "reportsWritten": true,
+    "confidenceRounded": true
+  }
+}
