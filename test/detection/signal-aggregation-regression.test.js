@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 test('signal-aggregation-regression.test.js covers detection', () => {
   const scenario = {
     branch: 'feature/signal-aggregation',
-    message: "test(detection): add regression coverage for signal aggregation",
+    message: "test(detection): lock signal aggregation integration behavior",
     area: 'detection'
   };
 
