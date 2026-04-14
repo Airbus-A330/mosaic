@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 test('confidence-scoring-regression.test.js covers detection', () => {
   const scenario = {
     branch: 'feature/confidence-scoring',
-    message: "test(scoring): add regression coverage for confidence scoring",
+    message: "test(scoring): lock confidence scoring integration behavior",
     area: 'detection'
   };
 
