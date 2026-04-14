@@ -1,0 +1,10 @@
+{
+  "id": "839f58805a",
+  "scope": "scoring",
+  "case": "align confidence scoring with pipeline output",
+  "expected": {
+    "usersProcessed": true,
+    "reportsWritten": true,
+    "confidenceRounded": true
+  }
+}
