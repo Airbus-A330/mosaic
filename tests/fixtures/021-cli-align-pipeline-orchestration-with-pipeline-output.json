@@ -1,0 +1,10 @@
+{
+  "id": "52532ca079",
+  "scope": "cli",
+  "case": "align pipeline orchestration with pipeline output",
+  "expected": {
+    "usersProcessed": true,
+    "reportsWritten": true,
+    "confidenceRounded": true
+  }
+}
