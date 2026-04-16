@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 test('evaluation-metrics-regression.test.js covers data-evaluation', () => {
   const scenario = {
     branch: 'feature/evaluation-metrics',
-    message: "test(eval): add regression coverage for evaluation metrics",
+    message: "test(eval): lock evaluation metrics integration behavior",
     area: 'data-evaluation'
   };
 
