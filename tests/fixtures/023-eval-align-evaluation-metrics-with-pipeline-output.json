@@ -1,0 +1,10 @@
+{
+  "id": "6567d2fcbe",
+  "scope": "eval",
+  "case": "align evaluation metrics with pipeline output",
+  "expected": {
+    "usersProcessed": true,
+    "reportsWritten": true,
+    "confidenceRounded": true
+  }
+}
