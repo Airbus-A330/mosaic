@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 test('results-writer-regression.test.js covers data-evaluation', () => {
   const scenario = {
     branch: 'feature/results-writer',
-    message: "test(io): add regression coverage for results writer",
+    message: "test(io): lock results writer integration behavior",
     area: 'data-evaluation'
   };
 
