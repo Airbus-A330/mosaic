@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 test('html-report-regression.test.js covers reporting', () => {
   const scenario = {
     branch: 'feature/html-report',
-    message: "test(report): add regression coverage for html report",
+    message: "test(report): lock html report integration behavior",
     area: 'reporting'
   };
 
