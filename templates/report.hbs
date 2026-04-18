@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mosaic Analytics Dashboard</title>
+    <style>{{{css}}}</style>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="top-bar">
+        <div class="top-bar__brand">Mosaic</div>
+        <div class="top-bar__meta">
+          <div>Generated: {{metadata.generatedAt}}</div>
+          <div>Dataset: {{metadata.datasetPath}}</div>
+          <div>Users analyzed: {{totalUsers}} | Posts analyzed: {{totalPosts}} | Question bank: {{metadata.questionBankSize}}</div>
+        </div>
+      </header>
+      <div class="top-bar__accent"></div>
+
+      <main class="report-layout">
+        <section class="section">
+          <div class="stat-row">
+            <div class="stat-card">
+              <div class="stat-card__value">{{totalUsers}}</div>
+              <div class="stat-card__label">Users Analyzed</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-card__value">{{totalPosts}}</div>
+              <div class="stat-card__label">Posts Analyzed</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-card__value">{{totalAnswerable}}</div>
+              <div class="stat-card__label">Security Questions Answered</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-card__value">{{overallF1}}%</div>
+              <div class="stat-card__label">Overall F1 Score</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-card__value">{{speciesAccuracy}}%</div>
+              <div class="stat-card__label">Species ID Accuracy</div>
+            </div>
+          </div>
+          <p class="stat-card__summary">Mosaic reconstructed answers to an average of {{avgAnswerablePerUser}} security questions per user across {{totalUsers}} synthetic profiles, with a peak of {{maxAnswerablePerUser}} questions answered for a single user.</p>
+        </section>
+
+        <section class="section">
+          <h1 class="section__title">Detection Performance</h1>
+          <div class="section__subtitle">Rule-based + LLM + CV pipeline vs random baseline</div>
+          <div class="section__divider"></div>
+          <div class="two-col">
+            <div class="table-pair">
+              <div class="card">
+                <div class="card__title">Detection Metrics</div>
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Category</th>
+                      <th>Precision</th>
+                      <th>Recall</th>
+                      <th>F1</th>
+                      <th>Baseline F1</th>
+                      <th>Delta F1</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {{#each rows}}
+                      <tr>
+                        <td>{{category}}</td>
+                        <td>{{precision}}</td>
+                        <td>{{recall}}</td>
+                        <td class="metric-strong">{{f1}}</td>
+                        <td>{{baselineF1}}</td>
+                        <td><span class="{{deltaClass}}">{{delta}}</span></td>
+                      </tr>
+                    {{/each}}
+                  </tbody>
+                </table>
+              </div>
+              <div class="card">
+                <div class="card__title">Answer Reconstruction Accuracy</div>
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Category</th>
+                      <th>Correct</th>
+                      <th>Total</th>
+                      <th>Accuracy</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {{#each reconstructionRows}}
+                      <tr>
+                        <td>{{category}}</td>
+                        <td>{{correct}}</td>
+                        <td>{{total}}</td>
+                        <td class="metric-strong">{{accuracyPct}}</td>
+                      </tr>
+                    {{/each}}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <div class="chart-stack">
+              <div class="card">
+                <div class="card__title">F1 Score vs Baseline</div>
+                <div class="chart-wrap chart-h-220"><canvas id="chart-f1-comparison"></canvas></div>
+              </div>
+              <div class="card">
+                <div class="card__title">Answer Reconstruction Accuracy</div>
+                <div class="chart-wrap chart-h-160"><canvas id="chart-reconstruction"></canvas></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <h1 class="section__title">Computer Vision Analysis</h1>
+          <div class="section__subtitle">@xenova/transformers - local WASM inference, no GPU required</div>
+          <div class="section__divider"></div>
+          <div class="three-col">
+            <div class="card">
+              <div class="card__title">CV Accuracy Stats</div>
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Attribute</th>
+                    <th>Accuracy</th>
+                    <th>Notes</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {{#each cvAccuracyRows}}
+                    <tr>
+                      <td>{{attribute}}</td>
+                      <td class="metric-strong"><span class="{{colorClass}}">{{accuracyPct}}</span></td>
+                      <td>{{notes}}</td>
+                    </tr>
+                  {{/each}}
+                </tbody>
+              </table>
+            </div>
+            <div class="card">
+              <div class="card__title">Pet Species Distribution</div>
+              <div class="chart-wrap chart-h-220"><canvas id="chart-species-doughnut"></canvas></div>
+            </div>
+            <div class="card">
+              <div class="card__title">CV Accuracy by Attribute</div>
+              <div class="chart-wrap chart-h-220"><canvas id="chart-cv-accuracy"></canvas></div>
+            </div>
+          </div>
+          <div class="card card--wide">
+            <div class="card__title">Vision Detection Contribution</div>
+            <div class="card__subtitle">Per-user pet signal attribution, sorted by vision contribution</div>
+            <div class="chart-wrap chart-h-200"><canvas id="chart-vision-contribution"></canvas></div>
+          </div>
+        </section>
+
+        <section class="section">
+          <h1 class="section__title">Signal Analysis</h1>
+          <div class="section__subtitle">How identity signals distribute across the dataset</div>
+          <div class="section__divider"></div>
+          <div class="three-col">
+            <div class="card">
+              <div class="card__title">Detection Technique Breakdown by Category</div>
+              <div class="chart-wrap chart-h-220"><canvas id="chart-technique-breakdown"></canvas></div>
+            </div>
+            <div class="card">
+              <div class="card__title">Signal Density per Category</div>
+              <div class="chart-wrap chart-h-220"><canvas id="chart-radar-density"></canvas></div>
+            </div>
+            <div class="card">
+              <div class="card__title">Pet Signal Density vs School Signal Density</div>
+              <div class="chart-wrap chart-h-220"><canvas id="chart-scatter-pet-school"></canvas></div>
+            </div>
+          </div>
+          <div class="card card--wide">
+            <div class="card__title">Per-User Signal Counts</div>
+            <div class="chart-wrap chart-h-240"><canvas id="chart-per-user-signals"></canvas></div>
+          </div>
+        </section>
+
+        <section class="section">
+          <h1 class="section__title">Exposure Analysis</h1>
+          <div class="section__subtitle">Weighted identity signal score and normalized exposure index</div>
+          <div class="section__divider"></div>
+          <div class="two-col">
+            <div class="chart-stack">
+              <div class="card">
+                <div class="card__title">Exposure Index per User</div>
+                <div class="chart-wrap chart-h-380"><canvas id="chart-exposure-index"></canvas></div>
+              </div>
+              <div class="card">
+                <div class="card__title">Exposure Level Distribution</div>
+                <div class="chart-wrap chart-h-200"><canvas id="chart-exposure-doughnut"></canvas></div>
+              </div>
+            </div>
+            <div class="chart-stack">
+              <div class="stat-row stat-row--compact">
+                <div class="stat-card">
+                  <div class="stat-card__value stat-card__value--small">{{avgExposureIndex}}</div>
+                  <div class="stat-card__label">Average Exposure Index</div>
+                </div>
+                <div class="stat-card">
+                  <div class="stat-card__value stat-card__value--small">{{maxExposureIndex}}</div>
+                  <div class="stat-card__label">Highest Exposure: {{maxExposureUser}}</div>
+                </div>
+                <div class="stat-card">
+                  <div class="stat-card__value stat-card__value--small">{{highExposureCount}} / {{totalUsers}}</div>
+                  <div class="stat-card__label">High Exposure Users</div>
+                </div>
+                <div class="stat-card">
+                  <div class="stat-card__value stat-card__value--small">{{avgAnswerablePerUser}}</div>
+                  <div class="stat-card__label">Avg Answerable Qs</div>
+                </div>
+              </div>
+              <div class="card">
+                <div class="card__title">Exposure Summary</div>
+                <table class="data-table data-table--compact">
+                  <thead>
+                    <tr>
+                      <th>User</th>
+                      <th>Exp Score</th>
+                      <th>Exp Index</th>
+                      <th>Level</th>
+                      <th>Pet Sigs</th>
+                      <th>Loc Sigs</th>
+                      <th>Sch Sigs</th>
+                      <th>Ans Qs</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {{#each exposureSummaryRows}}
+                      <tr>
+                        <td>{{name}}</td>
+                        <td>{{exposureScore}}</td>
+                        <td>{{exposureIndex}}</td>
+                        <td><span class="exposure-badge" style="background: {{exposureLevelColor}}">{{exposureLevel}}</span></td>
+                        <td>{{petSignals}}</td>
+                        <td>{{locationSignals}}</td>
+                        <td>{{schoolSignals}}</td>
+                        <td>{{answerableCount}}</td>
+                      </tr>
+                    {{/each}}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <h1 class="section__title">User Profiles</h1>
+          <div class="section__subtitle">Per-user identity reconstruction detail</div>
+          <div class="section__divider"></div>
+          {{#each users}}
+            <details open>
+              <summary>
+                <span class="profile-summary__name">{{name}}</span>
+                <span class="exposure-badge" style="background: {{exposureBadgeColor}}">{{exposureLevel}}</span>
+                <span>Exposure Index {{exposureIndex}}</span>
+                <span>{{answerableCount}} Answerable Qs</span>
+              </summary>
+              <div class="profile-body">
+                <div class="three-col profile-grid">
+                  <div>
+                    <div class="card__title">Signals Detected</div>
+                    {{#each signalRows}}
+                      <div class="signal-row">
+                        <div class="signal-row__top">
+                          <span>{{label}}</span>
+                          <strong>{{count}}</strong>
+                        </div>
+                        <div class="signal-bar-track">
+                          <div class="signal-bar-fill" style="width: {{barWidthPct}}; background: {{barColor}}"></div>
+                        </div>
+                        <div class="signal-row__conf">{{confidencePct}} confidence</div>
+                      </div>
+                    {{/each}}
+                  </div>
+                  <div>
+                    <div class="card__title">Extracted Answers</div>
+                    <div class="kv-list">
+                      {{#each answerRows}}
+                        <div class="kv-row">
+                          <span class="kv-dot" style="background: {{dotColor}}"></span>
+                          <span class="kv-label">{{label}}</span>
+                          <span class="kv-value">{{value}}</span>
+                          <span class="kv-conf">({{confidencePct}})</span>
+                        </div>
+                      {{/each}}
+                    </div>
+                  </div>
+                  <div>
+                    <div class="card__title">Detection Sources</div>
+                    {{#each sourceRows}}
+                      <div class="source-mini">
+                        <div class="source-mini__label">{{label}}</div>
+                        <div class="source-mini-bar">
+                          {{#each segments}}
+                            <span style="width: {{widthPct}}; background: {{color}}"></span>
+                          {{/each}}
+                        </div>
+                        <div class="source-mini__counts">{{countsText}}</div>
+                      </div>
+                    {{/each}}
+                  </div>
+                </div>
+                <div class="profile-questions">
+                  <div class="card__title">Answerable Security Questions</div>
+                  {{#each questionGroups}}
+                    <div class="question-group">
+                      <div class="question-group__label">{{label}}</div>
+                      <div class="answer-grid">
+                        {{#each questions}}
+                          <div class="answer-card">
+                            <div class="answer-card__question">{{#if (eq answerType 'visual')}}📷 {{/if}}{{question}}</div>
+                            <div>
+                              <span class="answer-card__answer">{{extractedAnswer}}</span>
+                              <span class="conf-badge {{confidenceClass}}">{{confidencePct}}</span>
+                            </div>
+                          </div>
+                        {{/each}}
+                      </div>
+                    </div>
+                  {{/each}}
+                </div>
+              </div>
+            </details>
+          {{/each}}
+        </section>
+
+        <footer class="footer">
+          <div>Generated by Mosaic - Trust &amp; Safety Research</div>
+          <div>{{metadata.generatedAt}}</div>
+          <p>Detection pipeline: LLM (Ollama llama3.2:3b) + CV (@xenova/transformers) + Keyword + RegEx + NER (compromise.js). Evaluation against embedded ground truth labels from Fauxbook synthetic dataset.</p>
+        </footer>
+      </main>
+    </div>
+
+    <script>
+      (function() {
+        function hydrateCallbacks(config) {
+          Object.keys(config.options.scales || {}).forEach(function(axis) {
+            const ticks = config.options.scales[axis].ticks;
+            if (ticks && ticks.callback === '$percent') {
+              ticks.callback = function(value) { return value + '%'; };
+            }
+          });
+        }
+
+        const valueLabelPlugin = {
+          id: 'valueLabels',
+          afterDatasetsDraw: function(chart, args, pluginOptions) {
+            if (!pluginOptions) return;
+            const ctx = chart.ctx;
+            ctx.save();
+            ctx.font = '700 10px Segoe UI, sans-serif';
+            ctx.fillStyle = '#1c1e21';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'bottom';
+            chart.data.datasets.forEach(function(dataset, datasetIndex) {
+              const meta = chart.getDatasetMeta(datasetIndex);
+              meta.data.forEach(function(element, index) {
+                const raw = dataset.data[index];
+                const value = typeof raw === 'object' ? raw.y : raw;
+                let label = value;
+                if (pluginOptions.formatter === 'percent') label = Math.round(value) + '%';
+                if (pluginOptions.formatter === 'decimal') label = Number(value).toFixed(2);
+                if (pluginOptions.formatter === 'level') label = dataset.levelLabels[index];
+                if (pluginOptions.formatter === 'count') label = value > 0 ? value : '';
+                if (label === '') return;
+                const position = element.tooltipPosition();
+                ctx.textAlign = chart.options.indexAxis === 'y' ? 'left' : 'center';
+                ctx.fillText(label, chart.options.indexAxis === 'y' ? position.x + 8 : position.x, chart.options.indexAxis === 'y' ? position.y + 4 : position.y - 4);
+              });
+            });
+            ctx.restore();
+          }
+        };
+
+        const pointLabelPlugin = {
+          id: 'pointLabels',
+          afterDatasetsDraw: function(chart, args, pluginOptions) {
+            if (!pluginOptions || !pluginOptions.enabled) return;
+            const ctx = chart.ctx;
+            ctx.save();
+            ctx.font = '10px Segoe UI, sans-serif';
+            ctx.fillStyle = '#4f5d6b';
+            chart.data.datasets.forEach(function(dataset, datasetIndex) {
+              const meta = chart.getDatasetMeta(datasetIndex);
+              meta.data.forEach(function(element, index) {
+                const point = dataset.data[index];
+                const position = element.tooltipPosition();
+                ctx.fillText(point.name, position.x + 6, position.y - 6);
+              });
+            });
+            ctx.restore();
+          }
+        };
+
+        const referenceLinePlugin = {
+          id: 'referenceLine',
+          afterDraw: function(chart, args, pluginOptions) {
+            if (!pluginOptions || typeof pluginOptions.x !== 'number') return;
+            const xScale = chart.scales.x;
+            if (!xScale) return;
+            const x = xScale.getPixelForValue(pluginOptions.x);
+            const area = chart.chartArea;
+            const ctx = chart.ctx;
+            ctx.save();
+            ctx.setLineDash([4, 4]);
+            ctx.strokeStyle = '#657281';
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(x, area.top);
+            ctx.lineTo(x, area.bottom);
+            ctx.stroke();
+            ctx.restore();
+          }
+        };
+
+        if (typeof Chart !== 'undefined') {
+          Chart.register(valueLabelPlugin, pointLabelPlugin, referenceLinePlugin);
+        }
+
+        function initChart(id, configJson) {
+          try {
+            const canvas = document.getElementById(id);
+            if (!canvas) return;
+            const config = JSON.parse(configJson);
+            hydrateCallbacks(config);
+            new Chart(canvas, config);
+          } catch(e) {
+            console.warn('Chart init failed for ' + id + ':', e.message);
+          }
+        }
+
+        initChart('chart-f1-comparison',       {{{chartData_f1Comparison}}});
+        initChart('chart-reconstruction',      {{{chartData_reconstruction}}});
+        initChart('chart-species-doughnut',    {{{chartData_speciesDoughnut}}});
+        initChart('chart-cv-accuracy',         {{{chartData_cvAccuracy}}});
+        initChart('chart-vision-contribution', {{{chartData_visionContribution}}});
+        initChart('chart-technique-breakdown', {{{chartData_techniqueBreakdown}}});
+        initChart('chart-radar-density',       {{{chartData_radarSignalDensity}}});
+        initChart('chart-scatter-pet-school',  {{{chartData_scatterPetVsSchool}}});
+        initChart('chart-per-user-signals',    {{{chartData_perUserSignals}}});
+        initChart('chart-exposure-index',      {{{chartData_exposureIndex}}});
+        initChart('chart-exposure-doughnut',   {{{chartData_exposureDoughnut}}});
+      })();
+    </script>
+  </body>
+</html>
