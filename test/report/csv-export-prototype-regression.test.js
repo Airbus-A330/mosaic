@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 test('csv-export-prototype-regression.test.js covers reporting', () => {
   const scenario = {
     branch: 'feature/csv-export-prototype',
-    message: "test(report): reproduce csv export prototype regression",
+    message: "test(report): protect fallback behavior after csv export prototype removal",
     area: 'reporting'
   };
 
