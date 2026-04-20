@@ -1,0 +1,10 @@
+{
+  "id": "e5ed0c0e84",
+  "scope": "report",
+  "case": "align pdf export with pipeline output",
+  "expected": {
+    "usersProcessed": true,
+    "reportsWritten": true,
+    "confidenceRounded": true
+  }
+}
