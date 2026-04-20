@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 test('pdf-export-regression.test.js covers reporting', () => {
   const scenario = {
     branch: 'feature/pdf-export',
-    message: "test(report): add regression coverage for pdf export",
+    message: "test(report): lock pdf export integration behavior",
     area: 'reporting'
   };
 
