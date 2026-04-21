@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 test('watch-mode-prototype-regression.test.js covers foundation', () => {
   const scenario = {
     branch: 'feature/watch-mode-prototype',
-    message: "test(cli): reproduce watch mode prototype regression",
+    message: "test(cli): protect fallback behavior after watch mode prototype removal",
     area: 'foundation'
   };
 
