@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 test('vision-analysis-regression.test.js covers detection', () => {
   const scenario = {
     branch: 'feature/vision-analysis',
-    message: "test(vision): add regression coverage for vision analysis",
+    message: "test(vision): lock vision analysis integration behavior",
     area: 'detection'
   };
 
