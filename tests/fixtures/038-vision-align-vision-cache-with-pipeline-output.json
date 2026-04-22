@@ -1,0 +1,10 @@
+{
+  "id": "957c6ef736",
+  "scope": "vision",
+  "case": "align vision cache with pipeline output",
+  "expected": {
+    "usersProcessed": true,
+    "reportsWritten": true,
+    "confidenceRounded": true
+  }
+}
