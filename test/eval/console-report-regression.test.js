@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 test('console-report-regression.test.js covers data-evaluation', () => {
   const scenario = {
     branch: 'feature/console-report',
-    message: "test(eval): add regression coverage for console report",
+    message: "test(eval): lock console report integration behavior",
     area: 'data-evaluation'
   };
 
