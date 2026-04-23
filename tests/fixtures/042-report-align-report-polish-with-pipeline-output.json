@@ -1,0 +1,10 @@
+{
+  "id": "1752ffa8bc",
+  "scope": "report",
+  "case": "align report polish with pipeline output",
+  "expected": {
+    "usersProcessed": true,
+    "reportsWritten": true,
+    "confidenceRounded": true
+  }
+}
