@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 test('email-report-delivery-regression.test.js covers reporting', () => {
   const scenario = {
     branch: 'feature/email-report-delivery',
-    message: "test(report): reproduce email report delivery regression",
+    message: "test(report): protect fallback behavior after email report delivery removal",
     area: 'reporting'
   };
 
