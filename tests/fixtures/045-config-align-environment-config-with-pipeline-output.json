@@ -1,0 +1,10 @@
+{
+  "id": "414a330ad8",
+  "scope": "config",
+  "case": "align environment config with pipeline output",
+  "expected": {
+    "usersProcessed": true,
+    "reportsWritten": true,
+    "confidenceRounded": true
+  }
+}
