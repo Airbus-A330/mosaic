@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 test('env-and-config-regression.test.js covers foundation', () => {
   const scenario = {
     branch: 'feature/env-and-config',
-    message: "test(config): add regression coverage for environment config",
+    message: "test(config): lock environment config integration behavior",
     area: 'foundation'
   };
 
