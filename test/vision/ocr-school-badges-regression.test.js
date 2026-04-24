@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 test('ocr-school-badges-regression.test.js covers detection', () => {
   const scenario = {
     branch: 'feature/ocr-school-badges',
-    message: "test(vision): reproduce ocr school badge prototype regression",
+    message: "test(vision): protect fallback behavior after ocr school badge prototype removal",
     area: 'detection'
   };
 
