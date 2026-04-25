@@ -1,0 +1,10 @@
+{
+  "id": "5a502f53d4",
+  "scope": "cli",
+  "case": "align integration hardening with pipeline output",
+  "expected": {
+    "usersProcessed": true,
+    "reportsWritten": true,
+    "confidenceRounded": true
+  }
+}
