@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 test('release-artifacts-regression.test.js covers reporting', () => {
   const scenario = {
     branch: 'feature/release-artifacts',
-    message: "test(report): add regression coverage for release artifact flow",
+    message: "test(report): lock release artifact flow integration behavior",
     area: 'reporting'
   };
 
