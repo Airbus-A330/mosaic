@@ -1,0 +1,10 @@
+{
+  "id": "c7468da881",
+  "scope": "report",
+  "case": "align release artifact flow with pipeline output",
+  "expected": {
+    "usersProcessed": true,
+    "reportsWritten": true,
+    "confidenceRounded": true
+  }
+}
