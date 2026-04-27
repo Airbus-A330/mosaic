@@ -1,0 +1,10 @@
+{
+  "id": "b87e60a671",
+  "scope": "docs",
+  "case": "align readme documentation with pipeline output",
+  "expected": {
+    "usersProcessed": true,
+    "reportsWritten": true,
+    "confidenceRounded": true
+  }
+}
