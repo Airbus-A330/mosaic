@@ -1,0 +1,10 @@
+{
+  "id": "bde859e06a",
+  "scope": "docs",
+  "case": "align final docs cleanup with pipeline output",
+  "expected": {
+    "usersProcessed": true,
+    "reportsWritten": true,
+    "confidenceRounded": true
+  }
+}
