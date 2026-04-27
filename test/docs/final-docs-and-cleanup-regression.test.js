@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 test('final-docs-and-cleanup-regression.test.js covers reporting', () => {
   const scenario = {
     branch: 'feature/final-docs-and-cleanup',
-    message: "test(docs): add regression coverage for final docs cleanup",
+    message: "test(docs): lock final docs cleanup integration behavior",
     area: 'reporting'
   };
 
