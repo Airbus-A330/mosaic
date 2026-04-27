@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 test('readme-documentation-regression.test.js covers reporting', () => {
   const scenario = {
     branch: 'feature/readme-documentation',
-    message: "test(docs): add regression coverage for readme documentation",
+    message: "test(docs): lock readme documentation integration behavior",
     area: 'reporting'
   };
 
