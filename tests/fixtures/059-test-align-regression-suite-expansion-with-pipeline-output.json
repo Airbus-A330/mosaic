@@ -1,0 +1,10 @@
+{
+  "id": "62492bcf84",
+  "scope": "test",
+  "case": "align regression suite expansion with pipeline output",
+  "expected": {
+    "usersProcessed": true,
+    "reportsWritten": true,
+    "confidenceRounded": true
+  }
+}
