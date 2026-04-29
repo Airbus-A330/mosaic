@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 test('final-release-validation-regression.test.js covers reporting', () => {
   const scenario = {
     branch: 'feature/final-release-validation',
-    message: "test(release): add regression coverage for final release validation",
+    message: "test(release): lock final release validation integration behavior",
     area: 'reporting'
   };
 
